@@ -5,7 +5,7 @@
     hdr.innerHTML =
       '<div class="proto">PROTOTYPE FOR INTERNAL REVIEW · NOT LIVE · FORMULAS, PRICES AND CLAIMS PENDING APPROVAL</div>' +
       '<header class="site-head"><div class="wrap">' +
-      '<a class="logo" href="/" aria-label="HubCall home"><img src="/img/logo-light.svg" alt="HubCall" width="180" height="48"></a>' +
+      '<a class="logo" href="/" aria-label="VitaHub home"><img src="/img/logo-light.svg" alt="VitaHub" width="180" height="48"></a>' +
       '<nav class="nav" id="nav" aria-label="Main">' +
       '<a class="nav-niche" href="/weight-loss">Weight loss</a><a class="nav-niche" href="/mens-health">Men\'s health</a><a class="nav-niche" href="/sleep">Sleep support</a>' +
       '<span class="nav-sep" aria-hidden="true"></span><a href="/lab-reports">Lab reports</a><a href="/#faq">FAQ</a><a href="/account">Account</a>' +
@@ -24,12 +24,12 @@
   if (ftr) {
     ftr.innerHTML =
       '<footer class="site-foot"><div class="wrap"><div class="top">' +
-      '<div><img src="/img/logo-dark.svg" alt="HubCall" width="180" height="48"><p>For men who always say they\'re fine.</p></div>' +
+      '<div><img src="/img/logo-dark.svg" alt="VitaHub" width="180" height="48"><p>For men who always say they\'re fine.</p></div>' +
       '<div><h4>Shop</h4><ul><li><a href="/weight-loss">Weight loss · BurnFast</a></li><li><a href="/mens-health">Men\'s health · The Stack</a></li><li><a href="/sleep">Sleep support · Magzen</a></li><li><a href="/vigorx">VigorX</a> · <a href="/veloran">Veloran</a> · <a href="/testocore">Testocore</a></li></ul></div>' +
       '<div><h4>Trust</h4><ul><li><a href="/lab-reports">Lab reports</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/terms">Subscription terms</a></li></ul></div>' +
       '<div><h4>Account</h4><ul><li><a href="/account">Manage subscription</a></li><li><a href="/account">Cancel in two clicks</a></li></ul></div>' +
       '</div><p class="disc">*' + FDA + ' Consult your physician before use if you take medication or have a medical condition. Not for use under 18.</p>' +
-      '<p class="disc">© 2026 HubCall. Prototype.</p></div></footer>';
+      '<p class="disc">© 2026 VitaHub. Prototype.</p></div></footer>';
   }
 })();
 
@@ -249,7 +249,7 @@ function initCheckout() {
     document.getElementById('qrBody').textContent = p[2];
     cta.hidden = false; cta.setAttribute('href', p[1]); document.getElementById('qrEyebrow').textContent = 'Your match';
     var w = '';
-    if (ans.flag === 'stop') { w = "HubCall isn't for you right now. Our products are for adults, and not for use while pregnant or nursing."; cta.hidden = true; document.getElementById('qrEyebrow').textContent = 'Hold on'; document.getElementById('qrTitle').textContent = 'Not right now'; document.getElementById('qrBody').textContent = ''; }
+    if (ans.flag === 'stop') { w = "VitaHub isn't for you right now. Our products are for adults, and not for use while pregnant or nursing."; cta.hidden = true; document.getElementById('qrEyebrow').textContent = 'Hold on'; document.getElementById('qrTitle').textContent = 'Not right now'; document.getElementById('qrBody').textContent = ''; }
     else if (ans.flag === 'dm' && ans.goal === 'weight') w = 'Talk to your doctor before the Weight Stack. BurnFast and GlucoCare can both lower blood sugar, and with diabetes medication that can go too low.';
     else if (ans.flag === 'dm') w = 'Show your doctor the labels first, since you take blood sugar medication.';
     else if (ans.rx === 'rx-yes') w = 'Since you take prescription medication, show your doctor or pharmacist the labels before you start.';

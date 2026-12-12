@@ -986,7 +986,7 @@ body:not(.show-notes) .note{display:none!important}
 @media (max-width:900px){.rv-grid,.rv-grid.n2{grid-template-columns:minmax(0,1fr)}}
 .rv{padding-top:50px}.rv-q{left:20px;right:auto;top:4px;font-size:72px;opacity:.35}
 
-/* ===== HubCall requirements: footer company block, placeholders ===== */
+/* ===== VitaHub requirements: footer company block, placeholders ===== */
 .ph{background:#fff3a6;color:#3a3200;padding:0 4px;border-radius:3px;font-weight:600}
 .foot-co{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:var(--muted-d);line-height:1.6}
 .foot-co p{margin:0}.foot-co b{color:var(--bone);font-weight:600}.foot-co a{color:var(--bone)}
