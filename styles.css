@@ -1041,3 +1041,22 @@ body:not(.show-notes) .note{display:none!important}
 /* finalize: ingredient listed without a confirmed dose */
 .bar-row.nobar .bar-btn{grid-template-columns:minmax(0,1fr) 18px}
 .bars.bars-plain{align-self:start}
+
+/* ===== stack: one MundPay checkout per product and size ===== */
+.stack-buy{display:flex;flex-direction:column;gap:12px;margin:18px 0 8px}
+.sb-row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white)}
+.sb-row img{height:58px;width:auto;margin:0 auto}
+.sb-info b{display:block;font-size:17px;letter-spacing:-.01em}
+.sb-info small{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sb-sizes{display:flex;gap:8px}
+.sb-size{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-size:13px;line-height:1.2;transition:border-color .15s,background .15s}
+.sb-size b{font-size:16px;margin-top:2px}
+.sb-size:hover{border-color:var(--forest);background:var(--sunk)}
+.sb-size:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.stack-buy .fine{margin-top:4px}
+@media (max-width:640px){
+ .sb-row{grid-template-columns:36px 1fr;row-gap:10px}
+ .sb-row img{height:48px}
+ .sb-sizes{grid-column:1/-1}
+ .sb-size{flex:1;min-width:0}
+}

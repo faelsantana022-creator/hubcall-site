@@ -1,10 +1,13 @@
+/* ===== MundPay checkouts (one-time packs of 2 / 3 / 6 bottles) ===== */
+var VH_CO = {"vigorx-2": ["https://checkout.mundpay.com/019dd6a0-9657-7231-9d9e-6325891c0840", 178], "vigorx-3": ["https://checkout.mundpay.com/019dd6a1-cda5-7254-975d-148b64d249b3", 207], "vigorx-6": ["https://checkout.mundpay.com/019dd6a3-2c78-73e9-95b9-a55a851eccae", 294], "veloran-2": ["https://checkout.mundpay.com/019e039c-6fe2-7035-bfcd-fdf72e075f45", 178], "veloran-3": ["https://checkout.mundpay.com/019e03a6-a36c-72ae-902f-29a53b20935f", 207], "veloran-6": ["https://checkout.mundpay.com/019e03a8-35dc-7224-8232-0fd127041023", 294], "testocore-2": ["https://checkout.mundpay.com/019dd730-f172-70ce-af17-94730409d69d", 178], "testocore-3": ["https://checkout.mundpay.com/019dd732-7768-73f6-afb8-c7d227c7c222", 207], "testocore-6": ["https://checkout.mundpay.com/019dd735-0016-720f-b3d9-5244ad460aa0", 294], "burnfast-2": ["https://checkout.mundpay.com/019dd68e-f31d-71d1-9987-50300a0afa12", 158], "burnfast-3": ["https://checkout.mundpay.com/019dd692-185d-7348-b839-1cfa1f52e313", 207], "burnfast-6": ["https://checkout.mundpay.com/019dd692-b003-7145-9a4b-58c05795defe", 294], "ketoslim-2": ["https://checkout.mundpay.com/019dd716-6e8a-7367-a992-ec8628b8257f", 158], "ketoslim-3": ["https://checkout.mundpay.com/019dd718-f753-714f-9677-1e7ee1b7e625", 207], "ketoslim-6": ["https://checkout.mundpay.com/019dd71a-bafa-7242-8320-2fd36b174550", 294], "glucocare-2": ["https://checkout.mundpay.com/019e038c-8115-70a1-8955-6bc185951c91", 178], "glucocare-3": ["https://checkout.mundpay.com/019e0396-db9a-704e-8f7a-ccbc31c3d9a9", 207], "glucocare-6": ["https://checkout.mundpay.com/019e0399-4bd1-71d1-99cf-e8c9edf6d515", 294], "magzen-2": ["https://checkout.mundpay.com/019e03ab-ee14-70a6-9475-fa199871c4c7", 178], "magzen-3": ["https://checkout.mundpay.com/019e03b3-7a52-7311-a715-1806c891fe6a", 207], "magzen-6": ["https://checkout.mundpay.com/019e03b7-e08c-7161-b7d7-dbf992b01411", 294]};
+function vhMoney(x){return "$"+x.toFixed(2);}
+
 (function () {
   var FDA = 'These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease.';
   var hdr = document.getElementById('hdr');
   if (hdr) {
     hdr.innerHTML =
-      '<div class="proto">PROTOTYPE FOR INTERNAL REVIEW · NOT LIVE · FORMULAS, PRICES AND CLAIMS PENDING APPROVAL</div>' +
-      '<header class="site-head"><div class="wrap">' +
+            '<header class="site-head"><div class="wrap">' +
       '<a class="logo" href="/" aria-label="VitaHub home"><img src="/img/logo-light.svg" alt="VitaHub" width="180" height="48"></a>' +
       '<nav class="nav" id="nav" aria-label="Main">' +
       '<a class="nav-niche" href="/weight-loss">Weight loss</a><a class="nav-niche" href="/mens-health">Men\'s health</a><a class="nav-niche" href="/sleep">Sleep support</a>' +
@@ -26,10 +29,10 @@
       '<footer class="site-foot"><div class="wrap"><div class="top">' +
       '<div><img src="/img/logo-dark.svg" alt="VitaHub" width="180" height="48"><p>For men who always say they\'re fine.</p></div>' +
       '<div><h4>Shop</h4><ul><li><a href="/weight-loss">Weight loss · BurnFast</a></li><li><a href="/mens-health">Men\'s health · The Stack</a></li><li><a href="/sleep">Sleep support · Magzen</a></li><li><a href="/vigorx">VigorX</a> · <a href="/veloran">Veloran</a> · <a href="/testocore">Testocore</a></li></ul></div>' +
-      '<div><h4>Trust</h4><ul><li><a href="/lab-reports">Lab reports</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/terms">Subscription terms</a></li></ul></div>' +
-      '<div><h4>Account</h4><ul><li><a href="/account">Manage subscription</a></li><li><a href="/account">Cancel in two clicks</a></li></ul></div>' +
+      '<div><h4>Trust</h4><ul><li><a href="/lab-reports">Lab reports</a></li><li><a href="/#faq">FAQ</a></li><li><a href="/terms">Terms of use</a></li></ul></div>' +
+      '<div><h4>Account</h4><ul><li><a href="/account">Order help</a></li><li><a href="/refund">Refund policy</a></li></ul></div>' +
       '</div><p class="disc">*' + FDA + ' Consult your physician before use if you take medication or have a medical condition. Not for use under 18.</p>' +
-      '<p class="disc">© 2026 VitaHub. Prototype.</p></div></footer>';
+      '<p class="disc">© 2026 Hubcall LLC. All rights reserved.</p></div></footer>';
   }
 })();
 
@@ -233,9 +236,9 @@ function initCheckout() {
   var box = document.getElementById('quizBox'); if (!box) return;
   var ans = {}, stepEl = document.getElementById('qStep');
   var plans = {
-    weight: ['The Weight Stack', '/weight-loss', 'BurnFast, KetoSlim Drops and GlucoCare, one of each. From $149.90 a month. Works with diet and exercise, not instead of them.'],
-    men: ["The Men's Stack", '/mens-health', 'VigorX for blood flow, Veloran for prostate health, Testocore for healthy testosterone levels. From $149.90 a month.'],
-    sleep: ['Magzen', '/sleep', '250 mg of magnesium in five forms, one capsule before bed. From $69.90 a month.'],
+    weight: ['The Weight Stack', '/weight-loss', 'BurnFast, KetoSlim Drops and GlucoCare. Packs of 2, 3 or 6 bottles, one-time purchase. Works with diet and exercise, not instead of them.'],
+    men: ["The Men's Stack", '/mens-health', 'VigorX for blood flow, Veloran for prostate health, Testocore for healthy testosterone levels. Packs of 2, 3 or 6 bottles, one-time purchase.'],
+    sleep: ['Magzen', '/sleep', '250 mg of magnesium in five forms, one capsule before bed. Packs of 2, 3 or 6 bottles, one-time purchase.'],
     unsure: ['Start with sleep', '/sleep', "If you don't know where to start, Magzen is the simplest: one mineral, no stimulants, one capsule at night."]
   };
   function go(n) {
@@ -406,7 +409,8 @@ document.querySelectorAll('.picker').forEach(function (pk) {
   var btns = pk.querySelectorAll('.tier'), cta = pk.querySelector('a[data-cta]'), fine = pk.querySelector('p[data-fine]');
   function pick(b, focus) {
     btns.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
-    cta.setAttribute('href', cta.getAttribute('href').replace(/#.*$/, '') + '#' + b.getAttribute('data-key'));
+    var co = VH_CO[b.getAttribute('data-key')];
+    if (co) cta.setAttribute('href', co[0]);
     cta.querySelector('[data-price]').textContent = b.getAttribute('data-price');
     fine.textContent = b.getAttribute('data-renew');
     if (focus) b.focus();
@@ -477,21 +481,23 @@ document.querySelectorAll('.single-one').forEach(function (host) {
       var p = c.getAttribute('data-p'), nm = c.getAttribute('data-name'), pg = c.getAttribute('data-page');
       chips.forEach(function (x) { var on = x === c; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
       pk.setAttribute('data-group', p);
-      pk.querySelectorAll('.tier').forEach(function (t) { t.setAttribute('data-key', t.getAttribute('data-key').replace(/^[a-z]+/, p)); });
+      pk.querySelectorAll('.tier').forEach(function (t) {
+        var key = t.getAttribute('data-key').replace(/^[a-z]+/, p); t.setAttribute('data-key', key);
+        var co = VH_CO[key], n = +key.split('-')[1], base = VH_CO[p + '-2'][1] / 2; if (!co) return;
+        t.setAttribute('data-price', vhMoney(co[1]));
+        t.querySelector('.t-price').textContent = vhMoney(co[1]);
+        var pb = t.querySelector('.t-pb'); if (pb) pb.textContent = vhMoney(co[1] / n) + ' a bottle';
+        var sv = t.querySelector('.t-save'), save = Math.round((base * n - co[1]) * 100) / 100;
+        if (sv) { if (save > 0) { sv.textContent = 'Save ' + vhMoney(save); sv.classList.remove('t-none'); } else { sv.innerHTML = '&nbsp;'; sv.classList.add('t-none'); } }
+      });
       pk.querySelectorAll('.t-pack img').forEach(function (im) { im.setAttribute('src', im.getAttribute('src').replace(/[a-z]+\.webp$/, p + '.webp')); });
       var on = pk.querySelector('.tier.on') || pk.querySelector('.tier');
-      cta.setAttribute('href', cta.getAttribute('href').replace(/#.*$/, '') + '#' + on.getAttribute('data-key'));
+      var co = VH_CO[on.getAttribute('data-key')]; if (co) cta.setAttribute('href', co[0]);
+      cta.querySelector('[data-price]').textContent = on.getAttribute('data-price');
       host.querySelectorAll('[data-pname]').forEach(function (e) { e.textContent = nm; });
       host.querySelectorAll('.sc-link[data-for]').forEach(function (a) { a.hidden = a.getAttribute('data-for') !== p; });
     });
   });
 });
 
-/* ===== checkout form: not live yet — never sends anything ===== */
-(function () {
-  var f = document.getElementById('coPay'); if (!f) return;
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var live = document.getElementById('coLive'); live.hidden = false; live.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  });
-})();
+
