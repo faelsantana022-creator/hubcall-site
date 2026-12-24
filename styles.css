@@ -1065,3 +1065,155 @@ body:not(.show-notes) .note{display:none!important}
 .co-pre{margin-top:0}
 .co-pre .co-step:first-child{border-top:0;padding-top:0}
 .co-pre [hidden]{display:none}
+
+/* ===================== design pass v4 ===================== */
+/* spacing rhythm: less air between sections, smaller section titles */
+section{padding:clamp(60px,7vw,88px) 0}
+.sec-head{margin-bottom:32px;gap:24px}
+.sec-head h2{font-size:clamp(36px,4.8vw,60px)}
+.sec-head p{max-width:380px}
+.big-h{font-size:clamp(36px,4.8vw,60px)}
+.ticket-sec h2{font-size:clamp(40px,5.2vw,64px)}
+.trust-sec{padding:clamp(60px,7vw,80px) 0}
+.trust-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+@media (max-width:900px){.trust-grid{grid-template-columns:minmax(0,1fr)}}
+.bstrip-sec{padding:24px 0 0}
+.when-sec{padding:24px 0 64px}
+.rv-sec{padding:56px 0}
+
+/* product picker: the section fills with the colour of the bottle you pick */
+.pick-sec{--t:#dde8f2;--a:#1f3e66;background-color:var(--t);transition:background-color .45s ease}
+.pick-sec .sec-head p{color:#39405E}
+.pick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.pick-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pk-chip{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.62);border:2px solid transparent;text-decoration:none;color:var(--ink);transition:background-color .2s,border-color .2s,transform .2s}
+.pk-chip:hover{background:#fff;transform:translateY(-2px)}
+.pk-chip img{grid-row:1/3;height:64px;width:auto;justify-self:center;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.pk-cn{display:flex;flex-direction:column;min-width:0}
+.pk-cn b{font-size:17px;letter-spacing:-.02em;line-height:1.15}
+.pk-cn span{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+.pk-from{font-size:13px;color:#4A5270}
+.pk-chip.on{background:#fff;border-color:var(--a);box-shadow:0 10px 22px rgba(10,12,46,.10)}
+.pk-chip.on .pk-cn b::after{content:" ✓";color:var(--a)}
+.pk-chip:focus-visible,.pk-size:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.pk-quiz{grid-template-columns:minmax(0,1fr);background:var(--forest);color:var(--bone)}
+.pk-quiz:hover{background:var(--pine)}
+.pk-quiz .pk-cn span{color:var(--lime)}.pk-quiz .pk-from{color:var(--bone);font-weight:700}
+.pick-card{background:#fff;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);box-shadow:0 24px 50px rgba(10,12,46,.10)}
+.pick-stage{position:relative;background:linear-gradient(165deg,var(--a),#0A0C2E 135%);display:flex;align-items:flex-end;justify-content:center;padding:30px 18px 34px;min-height:100%;overflow:hidden;transition:background .45s ease}
+.pick-stage .po1,.pick-stage .po2{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+.pick-stage .po1{width:220px;height:220px;left:-60px;bottom:30px}.pick-stage .po2{width:150px;height:150px;right:-40px;top:40px;background:rgba(255,255,255,.08)}
+.pick-bottle{position:relative;height:300px;width:auto;filter:drop-shadow(0 20px 22px rgba(0,0,0,.45));transition:opacity .18s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pick-bottle.out{opacity:0;transform:translateY(14px) scale(.96)}
+.pick-body{padding:28px 28px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pick-label{color:var(--a);font-size:12px}
+.pick-body h3{font-size:clamp(34px,3.6vw,48px)}
+.pick-desc{color:var(--muted);font-size:16px;line-height:1.45;margin-bottom:6px}
+.pk-sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk-size{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;padding:12px 12px 10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .2s,background-color .2s}
+.pk-size:hover{border-color:var(--a)}
+.pk-size.on{border-color:var(--a);box-shadow:0 0 0 1.5px var(--a);background:color-mix(in srgb,var(--t) 55%,#fff)}
+.pk-n{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pk-size.on .pk-n{color:var(--a)}
+.pk-p{font-size:22px;letter-spacing:-.03em;line-height:1.15}
+.pk-each{font-size:12.5px;color:var(--muted)}
+.pk-save{font:600 11px var(--mono);color:var(--a);letter-spacing:.02em;margin-top:3px}
+.pk-badge{position:absolute;top:-9px;right:8px;background:var(--a);color:#fff;font:600 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:999px}
+.pick-buy{margin-top:8px;width:100%;background:var(--a);color:#fff}
+.pick-buy:hover{background:var(--forest);color:#fff}
+.pick-fine{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pick-fine a{font-weight:700;color:var(--ink)}
+@media (max-width:1100px){.pick{grid-template-columns:minmax(0,1fr)}.pick-rail{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+ .pick-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:2px 24px 6px;gap:8px;scrollbar-width:none}
+ .pick-rail::-webkit-scrollbar{display:none}
+ .pk-chip{flex:0 0 auto;scroll-snap-align:start;grid-template-columns:30px auto;padding:9px 12px 9px 10px}
+ .pk-chip img{height:44px}.pk-from{display:none}.pk-quiz .pk-from{display:block}
+ .pick-card{grid-template-columns:minmax(0,1fr)}
+ .pick-stage{min-height:0;padding:20px 18px 22px}.pick-bottle{height:200px}
+ .pick-body{padding:20px 18px 18px}
+ .pk-size{padding:11px 9px 9px}.pk-p{font-size:19px}.pk-each{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){.pick-sec,.pick-stage,.pick-bottle,.pk-chip,#explore.tinted,.p-hero{transition:none!important}}
+
+/* product pages: page takes the bottle's colour */
+.p-hero{background:var(--t,var(--sunk));padding:56px 0}
+.p-stage{background:linear-gradient(165deg,var(--a,#12163F),#0A0C2E 120%);height:520px}
+.p-info{gap:14px}
+.buybox{padding:18px}
+.buybox .picker .btn,.picker .btn{align-self:stretch}
+.picker .t-note{display:none}
+.also-stack{font-size:14px}
+.dose-sec .two{align-items:start}
+.dose-sec .photo{max-width:340px}
+.dose-sec .bars{align-self:start}
+.xs-sec{padding:clamp(56px,6vw,72px) 0}
+.lineup.xs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+.lineup.xs .lc{min-height:380px}
+@media (max-width:760px){.lineup.xs{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0}.lineup.xs .lc{min-height:0}.lineup.xs .lc-img{min-height:150px}.lineup.xs .lc-img img{height:150px}}
+
+/* men's health explorer: the section takes the colour of the open bottle */
+#explore.tinted{background-color:var(--t);transition:background-color .45s ease}
+#explore.tinted .ex-tab.on{background:var(--a);border-color:var(--a)}
+#explore.tinted .ex-tab.on .mono,#explore.tinted .ex-tab.on .ex-job{color:#fff;opacity:.85}
+#explore.tinted .ex-tab{background:rgba(255,255,255,.7)}
+#explore.tinted .sec-head p{color:#39405E}
+
+/* refund: said once, with the button in the guarantee band */
+.guar-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.guar-cta a:not(.btn){font-weight:700;color:var(--forest)}
+.btn.dark-btn{background:var(--forest);color:var(--bone)}
+.btn.dark-btn:hover{background:var(--pine)}
+.guar-sec{padding:56px 0}
+.guar-seal{width:120px;height:120px}
+
+/* FAQ: two columns so the right side isn't empty */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;align-items:start}
+.faq-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
+.faq-side h2{font-size:clamp(36px,4.8vw,60px)}
+.faq-reach{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.faq-tel{font-family:var(--mono);font-weight:600;font-size:14px;text-decoration:none}
+.faq-grid .faq{max-width:none}
+.faq summary{font-size:19px}
+.faq details{padding:18px 0}
+@media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr);gap:24px}.faq-side{position:static}}
+
+/* quiz: no dead space under the answers */
+.quiz.has-photo{min-height:420px}
+
+/* cookie notice: small, out of the way */
+.cookie{left:16px;right:auto;bottom:16px;max-width:400px;border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(10,12,46,.16);padding:10px 10px 10px 16px;flex-direction:row;align-items:center;gap:14px;font-size:13.5px;line-height:1.35}
+.cookie .btn.small{padding:8px 14px;font-size:14px}
+@media (max-width:640px){.cookie{left:10px;right:10px;bottom:10px;max-width:none;flex-direction:row;align-items:center}.cookie-btns{justify-content:flex-end}.cookie-btns>*{flex:none}}
+
+/* hero: tighter on phones, goal chips on one line */
+@media (max-width:900px){
+ .hero .wrap{padding-top:40px;padding-bottom:24px}
+ .hero h1{font-size:clamp(42px,11vw,60px)}
+ .hero .lede{font-size:17px;margin:18px 0 22px}
+ .segs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+ .segs::-webkit-scrollbar{display:none}
+ .seg{flex:none}
+ .hero-vis{min-height:270px;margin-top:8px}
+}
+@media (max-width:760px){section{padding:52px 0}.sec-head{margin-bottom:24px}.nt-body h3{font-size:32px}.nt-body p{min-height:0}}
+@media (max-width:760px){
+ .pick-rail{scroll-padding-inline:24px}
+ .nt-media{aspect-ratio:16/10}
+ .nt-body{padding:18px 18px 20px;gap:8px}
+}
+.xs-trio{gap:0}
+.xs-trio img{height:150px;margin:0 -10px}
+.xs-trio img:nth-child(2){height:180px;z-index:2}
+@media (max-width:760px){.lineup.xs .xs-trio img{height:110px}.lineup.xs .xs-trio img:nth-child(2){height:130px}}
+@media (max-width:760px){
+ .rv-grid.n3,.rv-grid.n2{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:24px -24px 0;padding:0 24px 6px;gap:12px;scrollbar-width:none}
+ .rv-grid.n3::-webkit-scrollbar,.rv-grid.n2::-webkit-scrollbar{display:none}
+ .rv-grid.n3 .rv,.rv-grid.n2 .rv{flex:0 0 84%;scroll-snap-align:start}
+ .rv blockquote{font-size:17px}
+}
+/* every product starts at the same $49 a bottle, so the chips don't repeat it */
+.pk-chip[data-p] .pk-from{display:none}
+.pk-chip[data-p]{grid-template-rows:auto;min-height:84px}
+.pk-chip[data-p] img{grid-row:1}
+@media (max-width:760px){.pk-chip[data-p]{min-height:0}}

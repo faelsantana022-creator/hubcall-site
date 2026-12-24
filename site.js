@@ -560,3 +560,74 @@ var VH_SMS_ENDPOINT = '';
   });
   window.addEventListener('pageshow', function () { btn.disabled = false; });
 })();
+
+/* ===== product picker: the section takes the colour of the bottle you pick =====
+   One entry per product. t = light tint (section background), a = accent (stage + highlights).
+   Prices and checkout links come from VH_CO above, so there is one place to change them. */
+var VH_PRODUCTS = {
+  vigorx:    { name: 'VigorX',         label: 'Blood flow',   desc: 'Arginine and citrulline. Supports healthy blood flow.',      page: '/vigorx',      more: 'Full details',        t: '#dde8f2', a: '#1f3e66' },
+  veloran:   { name: 'Veloran',        label: 'Prostate',     desc: 'Supports prostate health and normal urinary flow.',          page: '/veloran',     more: 'Full details',        t: '#dcefec', a: '#1f6e78' },
+  testocore: { name: 'Testocore',      label: 'Testosterone', desc: 'Supports healthy testosterone levels in the normal range.',  page: '/testocore',   more: 'Full details',        t: '#f5dfe0', a: '#a5333d' },
+  burnfast:  { name: 'BurnFast',       label: 'Metabolism',   desc: 'Berberine. Supports healthy metabolism.',                    page: '/weight-loss', more: 'See the Weight Stack', t: '#f6e4d2', a: '#9c5420' },
+  ketoslim:  { name: 'KetoSlim Drops', label: 'Drops',        desc: 'Supports weight management with diet and exercise.',         page: '/weight-loss', more: 'See the Weight Stack', t: '#e1efd9', a: '#3a7428' },
+  glucocare: { name: 'GlucoCare',      label: 'Blood sugar',  desc: 'Supports healthy blood sugar in the normal range.',          page: '/weight-loss', more: 'See the Weight Stack', t: '#f4dde1', a: '#992b3a' },
+  magzen:    { name: 'Magzen',         label: 'Sleep',        desc: '250 mg of magnesium in five forms. Supports relaxation.',    page: '/sleep',       more: 'See Magzen',          t: '#e5e5f6', a: '#4a4fa0' }
+};
+(function () {
+  var sec = document.querySelector('.pick-sec'); if (!sec) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var chips = [].slice.call(sec.querySelectorAll('.pk-chip[data-p]')), sizes = [].slice.call(sec.querySelectorAll('.pk-size'));
+  var img = document.getElementById('pkImg'), buy = document.getElementById('pkBuy'), more = document.getElementById('pkMore');
+  var cur = 'vigorx', n = 3;
+  function $(id) { return document.getElementById(id); }
+  function paint() {
+    var base = VH_CO[cur + '-2'][1] / 2;
+    sizes.forEach(function (b) {
+      var m = +b.getAttribute('data-n'), co = VH_CO[cur + '-' + m], on = m === n, save = Math.round((base * m - co[1]) * 100) / 100;
+      b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      b.querySelector('.pk-p').textContent = vhMoney(co[1]);
+      b.querySelector('.pk-each').textContent = vhMoney(co[1] / m) + ' each';
+      b.querySelector('.pk-save').innerHTML = save > 0 ? 'Save $' + (save % 1 ? save.toFixed(2) : save.toFixed(0)) : '&nbsp;';
+    });
+    $('pkBuyN').textContent = n + ' bottles';
+    $('pkBuyP').textContent = vhMoney(VH_CO[cur + '-' + n][1]);
+    buy.setAttribute('href', '/checkout?p=' + cur + '-' + n);
+  }
+  function pick(k) {
+    var d = VH_PRODUCTS[k]; if (!d || !VH_CO[k + '-2']) return;
+    var changed = k !== cur; cur = k;
+    chips.forEach(function (c) { var on = c.getAttribute('data-p') === k; c.classList.toggle('on', on); if (on) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    sec.style.setProperty('--t', d.t); sec.style.setProperty('--a', d.a);
+    $('pkLabel').textContent = d.label; $('pkName').textContent = d.name; $('pkDesc').textContent = d.desc;
+    more.setAttribute('href', d.page); more.textContent = d.more + ' →';
+    if (changed) {
+      var swap = function () { img.src = '/img/' + k + '.webp'; img.alt = d.name + ' bottle'; img.classList.remove('out'); };
+      if (reduce) swap(); else { img.classList.add('out'); setTimeout(swap, 180); }
+    }
+    paint();
+  }
+  function arrows(list, i, e, fn) {
+    var s = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+    if (s) { e.preventDefault(); fn(list[(i + s + list.length) % list.length]); }
+  }
+  chips.forEach(function (c, i) {
+    c.addEventListener('click', function (e) { e.preventDefault(); pick(c.getAttribute('data-p')); });
+  });
+  sizes.forEach(function (b, i) {
+    b.addEventListener('click', function () { n = +b.getAttribute('data-n'); paint(); });
+    b.addEventListener('keydown', function (e) { arrows(sizes, i, e, function (x) { n = +x.getAttribute('data-n'); paint(); x.focus(); }); });
+  });
+  pick(cur);
+})();
+
+/* ===== men's health explorer: the section takes the colour of the open bottle ===== */
+(function () {
+  var ex = document.getElementById('explore'), tabs = ex && ex.querySelectorAll('.ex-tab'); if (!tabs || !tabs.length) return;
+  function sync() {
+    var on = ex.querySelector('.ex-tab.on'), d = on && VH_PRODUCTS[on.getAttribute('data-k')]; if (!d) return;
+    ex.classList.add('tinted'); ex.style.setProperty('--t', d.t); ex.style.setProperty('--a', d.a);
+  }
+  var mo = new MutationObserver(sync);
+  tabs.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['class'] }); });
+  sync();
+})();
