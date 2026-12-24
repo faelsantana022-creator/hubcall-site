@@ -142,7 +142,7 @@ function initAccount() {
     var fill = document.getElementById('tlFill'), dayEl = document.getElementById('tlDay');
     var marks = document.querySelectorAll('.tl-mark'), cards = document.querySelectorAll('.tl-card');
     function setDay(d) {
-      d = +d; range.value = d; dayEl.textContent = d; fill.style.width = (d / 30 * 100) + '%';
+      d = +d; range.value = d; dayEl.textContent = d; fill.style.transform = 'scaleX(' + (d / 30) + ')';
       var active = 0;
       cards.forEach(function (c, i) { if (d >= +c.getAttribute('data-from')) active = i; });
       cards.forEach(function (c, i) { c.classList.toggle('on', i === active); });
@@ -630,4 +630,44 @@ var VH_PRODUCTS = {
   var mo = new MutationObserver(sync);
   tabs.forEach(function (t) { mo.observe(t, { attributes: true, attributeFilter: ['class'] }); });
   sync();
+})();
+
+/* ===== motion pass v5 ===== */
+/* a price that changes ticks once (secondary action: confirms the tap) */
+(function () {
+  if (!('MutationObserver' in window)) return;
+  var els = document.querySelectorAll('#pkBuyP, .pk-p, a[data-cta] [data-price], .tier .t-price');
+  els.forEach(function (el) {
+    el.__v = el.textContent;
+    new MutationObserver(function () {
+      if (el.textContent === el.__v) return;
+      el.__v = el.textContent;
+      el.classList.remove('vh-tick'); void el.offsetWidth; el.classList.add('vh-tick');
+    }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+})();
+
+/* groups below the fold enter one after another, once (stagger: 0, 40, 90, 150, 220, 300 ms) */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var D = [0, 40, 90, 150, 220, 300];
+  var groups = [].slice.call(document.querySelectorAll('.niche-grid, .pick-rail, .when, .rv-grid, .trust-grid, .lineup.xs'));
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var g = e.target, n = g.children.length; io.unobserve(g);
+      g.classList.add('vh-in');
+      /* hand the cards back to their own hover/press rules once they have landed */
+      setTimeout(function () {
+        g.classList.remove('vh-pre', 'vh-in');
+        [].forEach.call(g.children, function (c) { c.style.removeProperty('--d'); });
+      }, D[Math.min(n, D.length) - 1] + 360);
+    });
+  }, { threshold: 0.15 });
+  groups.forEach(function (g) {
+    if (g.getBoundingClientRect().top < window.innerHeight) return; /* already on screen: never hide it */
+    [].forEach.call(g.children, function (c, i) { c.style.setProperty('--d', D[Math.min(i, D.length - 1)] + 'ms'); });
+    g.classList.add('vh-pre'); io.observe(g);
+  });
 })();

@@ -1,4 +1,4 @@
-:root{--forest:#0A0C2E;--pine:#12163F;--line-d:#24307A;--lime:#06B6D4;--bone:#F8FAFF;--sunk:#E8ECF7;--line:#D5DBEA;--ink:#0A0C2E;--muted:#4A5270;--muted-d:#B4BBD0;--white:#fff;--note:#fff3b0;
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--dur-press:160ms;--dur-fast:200ms;--dur:300ms;--forest:#0A0C2E;--pine:#12163F;--line-d:#24307A;--lime:#06B6D4;--bone:#F8FAFF;--sunk:#E8ECF7;--line:#D5DBEA;--ink:#0A0C2E;--muted:#4A5270;--muted-d:#B4BBD0;--white:#fff;--note:#fff3b0;
 --sans:'Space Grotesk','Helvetica Neue',Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--wrap:1200px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -212,17 +212,17 @@ section{padding:96px 0}
 :focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 
 /* hero: W draws in, bottles rise, light parallax */
-.wstack.draw polyline{stroke-dasharray:1200;stroke-dashoffset:1200;animation:wdraw 1.4s cubic-bezier(.6,.05,.2,1) forwards}
+.wstack.draw polyline{stroke-dasharray:1200;stroke-dashoffset:1200;animation:wdraw 1.4s var(--ease-in-out) forwards}
 .wstack.draw polyline:nth-child(1){animation-delay:.48s}
 .wstack.draw polyline:nth-child(2){animation-delay:.36s}
 .wstack.draw polyline:nth-child(3){animation-delay:.24s}
 .wstack.draw polyline:nth-child(4){animation-delay:.12s}
 @keyframes wdraw{to{stroke-dashoffset:0}}
-.bottles img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.bottles .p1,.bottles .p2,.bottles .p3{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.bottles img{transition:transform .5s var(--ease-out)}
+.bottles .p1,.bottles .p2,.bottles .p3{animation:rise .9s var(--ease-out) both}
 .bottles .p2{animation-delay:.1s}.bottles .p3{animation-delay:.2s}
 @keyframes rise{from{transform:translateY(40px)}to{transform:none}}
-.h-line{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.h-line{animation:rise .8s var(--ease-out) both}
 .h-line+.h-line{animation-delay:.12s}
 
 /* marquee */
@@ -270,9 +270,9 @@ section{padding:96px 0}
 .bar-btn{width:100%;display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 76px 18px;align-items:center;gap:14px;background:none;border:0;padding:13px 0;font:inherit;color:inherit;cursor:pointer;text-align:left}
 .bar-name{font-weight:700;font-size:15px}
 .bar-track{height:14px;background:var(--sunk);border-radius:3px;overflow:hidden;position:relative}
-.bar-fill{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--forest);border-radius:3px;transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.bar-fill{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--forest);border-radius:3px;transform-origin:left;animation:grow 450ms var(--ease-out) both}
 .bar-fill.tbd{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(10,12,46,.18) 6px 8px);animation:none}
-.bar-row:nth-child(2) .bar-fill{animation-delay:.06s}.bar-row:nth-child(3) .bar-fill{animation-delay:.12s}.bar-row:nth-child(4) .bar-fill{animation-delay:.18s}.bar-row:nth-child(5) .bar-fill{animation-delay:.24s}.bar-row:nth-child(6) .bar-fill{animation-delay:.3s}.bar-row:nth-child(7) .bar-fill{animation-delay:.36s}
+.bar-row:nth-child(2) .bar-fill{animation-delay:30ms}.bar-row:nth-child(3) .bar-fill{animation-delay:60ms}.bar-row:nth-child(4) .bar-fill{animation-delay:90ms}.bar-row:nth-child(5) .bar-fill{animation-delay:120ms}.bar-row:nth-child(6) .bar-fill{animation-delay:150ms}.bar-row:nth-child(7) .bar-fill{animation-delay:180ms}
 @keyframes grow{from{transform:scaleX(.02)}to{transform:scaleX(1)}}
 .bar-btn:hover .bar-fill:not(.tbd){background:var(--pine)}
 .bar-val{font-family:var(--mono);font-weight:600;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
@@ -289,9 +289,9 @@ section{padding:96px 0}
 .tl-top .mono b{font-size:18px}
 .tl-rail{position:relative;height:56px;margin:0 10px}
 .tl-rail::before{content:"";position:absolute;left:0;right:0;top:26px;height:4px;background:var(--line-d);border-radius:2px}
-.tl-fill{position:absolute;left:0;top:26px;height:4px;width:0;background:var(--lime);border-radius:2px;transition:width .15s}
+.tl-fill{position:absolute;left:0;top:26px;height:4px;width:100%;background:var(--lime);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform 150ms var(--ease-out)}
 .tl-mark{position:absolute;left:var(--x);top:0;transform:translateX(-50%);background:none;border:0;color:var(--muted-d);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:0 0 30px;white-space:nowrap}
-.tl-mark::after{content:"";position:absolute;left:50%;top:21px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--forest);border:3px solid var(--line-d);transition:all .2s}
+.tl-mark::after{content:"";position:absolute;left:50%;top:21px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--forest);border:3px solid var(--line-d);transition:background-color var(--dur-fast) ease,border-color var(--dur-fast) ease}
 .tl-mark.hit{color:var(--lime)}
 .tl-mark.hit::after{border-color:var(--lime);background:var(--lime)}
 .tl-mark:first-of-type{transform:none}.tl-mark:first-of-type::after{left:7px}
@@ -307,7 +307,7 @@ section{padding:96px 0}
 @media (max-width:900px){.tl-cards{grid-template-columns:1fr 1fr}.tl-card{opacity:1}.tl-card:not(.on){display:none}.tl-mark{font-size:0;padding-bottom:30px}}
 
 /* ticket tilt */
-.ticket{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.ticket{transition:transform .4s var(--ease-out)}
 
 /* safety check */
 .sf-panel{background:var(--white);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px}
@@ -343,7 +343,7 @@ section{padding:96px 0}
 }
 
 @media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important}
+ *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-property:color,background-color,border-color,opacity,box-shadow,fill,stroke!important;transition-duration:var(--dur-fast)!important;transition-delay:0s!important;scroll-behavior:auto!important}
  .wstack.draw polyline{stroke-dashoffset:0}
 }
 @media (max-width:900px){.site-foot{padding-bottom:110px}}
@@ -467,7 +467,7 @@ body.cookie-open .sticky-cta{display:none}
 .two>*{min-width:0}
 .how-cancel a,.legal a{overflow-wrap:anywhere}
 @keyframes riseSm{from{transform:translateY(14px)}to{transform:none}}
-.h-line{animation:riseSm .6s cubic-bezier(.2,.7,.2,1) both}
+.h-line{animation:riseSm .6s var(--ease-out) both}
 
 /* ===== cancel by email ===== */
 .cancel-mail{display:flex;flex-direction:column;gap:14px}
@@ -729,7 +729,7 @@ body.n-weight .ev-good{background:var(--acc);border-color:var(--acc)}
 /* quiz photo */
 .quiz.has-photo{padding-right:calc(38% + 48px);min-height:520px}
 .quiz-photo{position:absolute;top:0;right:0;bottom:0;width:38%}
-.quiz-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.quiz-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 250ms ease}
 .quiz-photo img.on{opacity:1}
 .quiz-photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--forest) 0%,rgba(10,12,46,0) 22%)}
 @media (max-width:900px){
@@ -1082,7 +1082,7 @@ section{padding:clamp(60px,7vw,88px) 0}
 .rv-sec{padding:56px 0}
 
 /* product picker: the section fills with the colour of the bottle you pick */
-.pick-sec{--t:#dde8f2;--a:#1f3e66;background-color:var(--t);transition:background-color .45s ease}
+.pick-sec{--t:#dde8f2;--a:#1f3e66;background-color:var(--t);transition:background-color var(--dur) ease}
 .pick-sec .sec-head p{color:#39405E}
 .pick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
 .pick-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -1100,10 +1100,10 @@ section{padding:clamp(60px,7vw,88px) 0}
 .pk-quiz:hover{background:var(--pine)}
 .pk-quiz .pk-cn span{color:var(--lime)}.pk-quiz .pk-from{color:var(--bone);font-weight:700}
 .pick-card{background:#fff;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);box-shadow:0 24px 50px rgba(10,12,46,.10)}
-.pick-stage{position:relative;background:linear-gradient(165deg,var(--a),#0A0C2E 135%);display:flex;align-items:flex-end;justify-content:center;padding:30px 18px 34px;min-height:100%;overflow:hidden;transition:background .45s ease}
+.pick-stage{position:relative;background-color:var(--a);background-image:linear-gradient(165deg,rgba(10,12,46,0),#0A0C2E 135%);display:flex;align-items:flex-end;justify-content:center;padding:30px 18px 34px;min-height:100%;overflow:hidden;transition:background-color var(--dur) ease}
 .pick-stage .po1,.pick-stage .po2{position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
 .pick-stage .po1{width:220px;height:220px;left:-60px;bottom:30px}.pick-stage .po2{width:150px;height:150px;right:-40px;top:40px;background:rgba(255,255,255,.08)}
-.pick-bottle{position:relative;height:300px;width:auto;filter:drop-shadow(0 20px 22px rgba(0,0,0,.45));transition:opacity .18s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.pick-bottle{position:relative;height:300px;width:auto;filter:drop-shadow(0 20px 22px rgba(0,0,0,.45));transition:opacity 180ms ease,transform var(--dur) var(--ease-out)}
 .pick-bottle.out{opacity:0;transform:translateY(14px) scale(.96)}
 .pick-body{padding:28px 28px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .pick-label{color:var(--a);font-size:12px}
@@ -1134,7 +1134,6 @@ section{padding:clamp(60px,7vw,88px) 0}
  .pick-body{padding:20px 18px 18px}
  .pk-size{padding:11px 9px 9px}.pk-p{font-size:19px}.pk-each{font-size:11.5px}
 }
-@media (prefers-reduced-motion:reduce){.pick-sec,.pick-stage,.pick-bottle,.pk-chip,#explore.tinted,.p-hero{transition:none!important}}
 
 /* product pages: page takes the bottle's colour */
 .p-hero{background:var(--t,var(--sunk));padding:56px 0}
@@ -1153,7 +1152,7 @@ section{padding:clamp(60px,7vw,88px) 0}
 @media (max-width:760px){.lineup.xs{display:grid;grid-template-columns:minmax(0,1fr);margin:0;padding:0}.lineup.xs .lc{min-height:0}.lineup.xs .lc-img{min-height:150px}.lineup.xs .lc-img img{height:150px}}
 
 /* men's health explorer: the section takes the colour of the open bottle */
-#explore.tinted{background-color:var(--t);transition:background-color .45s ease}
+#explore.tinted{background-color:var(--t);transition:background-color var(--dur) ease}
 #explore.tinted .ex-tab.on{background:var(--a);border-color:var(--a)}
 #explore.tinted .ex-tab.on .mono,#explore.tinted .ex-tab.on .ex-job{color:#fff;opacity:.85}
 #explore.tinted .ex-tab{background:rgba(255,255,255,.7)}
@@ -1217,3 +1216,85 @@ section{padding:clamp(60px,7vw,88px) 0}
 .pk-chip[data-p]{grid-template-rows:auto;min-height:84px}
 .pk-chip[data-p] img{grid-row:1}
 @media (max-width:760px){.pk-chip[data-p]{min-height:0}}
+
+/* ===================== motion pass v5 =====================
+   tokens live in :root (--ease-out, --ease-in-out, --dur-press 160ms, --dur-fast 200ms, --dur 300ms) */
+
+/* 1. picker: everything that takes the product colour changes on the same 300ms clock */
+.pick-buy,.pk-badge{transition:background-color var(--dur) ease,color var(--dur) ease,transform var(--dur-press) var(--ease-out)}
+.pick-label,.pk-cn span,.pk-save,.pk-size.on .pk-n,.pk-chip.on .pk-cn b::after{transition:color var(--dur) ease}
+
+/* 2. press feedback: everything you can press gives a little under the finger */
+.btn,.btn-ghost,.menu-btn{transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-press) ease,color var(--dur-press) ease,border-color var(--dur-press) ease}
+.pk-size{transition:transform var(--dur-press) var(--ease-out),border-color var(--dur-fast) ease,background-color var(--dur) ease,box-shadow var(--dur-fast) ease}
+.pk-chip{transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-fast) ease,border-color var(--dur) ease,box-shadow var(--dur-fast) ease}
+.tier{transition:transform var(--dur-press) var(--ease-out),border-color 150ms ease,box-shadow 150ms ease,background-color 150ms ease}
+.q-opt,.ex-tab{transition:transform var(--dur-press) var(--ease-out),border-color var(--dur-fast) ease,background-color var(--dur-fast) ease}
+.seg,.pchip,.sb-size,.cookie .btn{transition:transform var(--dur-press) var(--ease-out),background-color var(--dur-fast) ease,border-color var(--dur-fast) ease,color var(--dur-fast) ease}
+.niche-tile,.lc{transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)}
+.nt-bottles{transition:transform var(--dur) var(--ease-out)}
+
+/* 4. hover lifts only where there is a real pointer; on touch a tap must not leave a card hanging */
+@media (hover:none),(pointer:coarse){
+ .niche-tile:hover,.lc:hover,.pk-chip:hover,.q-opt:hover,.ex-tab:hover{transform:none}
+ .niche-tile:hover{box-shadow:none}
+ .niche-tile:hover .nt-bottles{transform:none}
+ .people-card:hover .photo img{transform:none}
+}
+/* press states come after the hover rules so they win on touch */
+.btn:active,.btn-ghost:active,.menu-btn:active,.seg:active,.pchip:active,.sb-size:active,.pk-size:active,.q-opt:active,.tier:active{transform:scale(.97)}
+.pk-chip:active,.ex-tab:active{transform:scale(.98)}
+.niche-tile:active,.lc:active{transform:scale(.985)}
+@media (hover:hover) and (pointer:fine){
+ .niche-tile:active{transform:translateY(-6px) scale(.985)}
+ .lc:active{transform:translateY(-4px) scale(.985)}
+}
+.btn:disabled:active{transform:none}
+
+/* 3. a changed price ticks once so the eye catches it */
+@keyframes vhTick{from{opacity:.25;transform:translateY(5px)}to{opacity:1;transform:none}}
+.vh-tick{display:inline-block;animation:vhTick var(--dur-press) var(--ease-out)}
+
+/* 6. phone menu opens from the MENU button; every link is a 44px target */
+@keyframes vhMenu{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+ .nav.open{transform-origin:top right;animation:vhMenu var(--dur-fast) var(--ease-out)}
+ .nav{gap:0;padding-top:8px;padding-bottom:16px}
+ .nav a{display:flex;align-items:center;min-height:44px;width:100%}
+ .nav .btn.small{margin-top:10px;min-height:44px;width:100%}
+ .nav-sep{display:none}
+ .menu-btn{min-height:44px;min-width:72px}
+ .site-foot li a{display:inline-block;padding:6px 0}
+ .cookie .btn.small{min-height:40px;min-width:56px;justify-content:center}
+}
+
+/* 7. quiz: each question slides in, answers follow, the result is the moment */
+@keyframes vhIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vhPeak{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.quiz .q:not([hidden]){animation:vhIn 240ms var(--ease-out) both}
+.quiz .q:not([hidden]) .q-opt{animation:vhIn 240ms var(--ease-out) both}
+.quiz .q:not([hidden]) .q-opt:nth-child(1){animation-delay:30ms}
+.quiz .q:not([hidden]) .q-opt:nth-child(2){animation-delay:70ms}
+.quiz .q:not([hidden]) .q-opt:nth-child(3){animation-delay:120ms}
+.quiz .q:not([hidden]) .q-opt:nth-child(4){animation-delay:180ms}
+.quiz .q-result:not([hidden]) h2{animation:vhPeak 360ms var(--ease-out) 60ms both}
+.quiz .q-result h2::after{content:"";display:block;width:64px;height:4px;border-radius:2px;background:var(--lime);margin-top:16px;transform-origin:left;animation:grow 420ms var(--ease-out) 200ms both}
+.quiz .q-result:not([hidden]) .q-body,.quiz .q-result:not([hidden]) .hero-cta,.quiz .q-result:not([hidden]) .q-mail{animation:vhIn 260ms var(--ease-out) both}
+.quiz .q-result:not([hidden]) .q-body{animation-delay:140ms}
+.quiz .q-result:not([hidden]) .q-mail{animation-delay:200ms}
+.quiz .q-result:not([hidden]) .hero-cta{animation-delay:260ms}
+.q-mail-msg.ok,.q-mail-msg.err{animation:vhIn var(--dur-fast) var(--ease-out)}
+
+/* 10. groups enter one after another, once, when they scroll in (JS adds .vh-pre only below the fold) */
+.vh-pre>*{opacity:0;transform:translateY(14px)}
+.vh-pre.vh-in>*{opacity:1;transform:none;transition:opacity var(--dur) var(--ease-out),transform var(--dur) var(--ease-out);transition-delay:var(--d,0ms)}
+
+/* reduced motion: no movement anywhere; colour and opacity changes stay, short */
+@media (prefers-reduced-motion:reduce){
+ .btn:active,.btn-ghost:active,.menu-btn:active,.seg:active,.pchip:active,.sb-size:active,.pk-size:active,.q-opt:active,.tier:active,
+ .pk-chip:active,.ex-tab:active,.niche-tile:active,.lc:active,.niche-tile:hover,.lc:hover,.pk-chip:hover,.q-opt:hover,.ex-tab:hover,
+ .niche-tile:hover .nt-bottles,.people-card:hover .photo img{transform:none!important}
+ .vh-pre>*{transform:none}
+ .pick-bottle.out{transform:none}
+}
+#pkBuyP,a[data-cta] [data-price]{display:inline-block}
