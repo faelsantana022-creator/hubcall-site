@@ -410,7 +410,7 @@ document.querySelectorAll('.picker').forEach(function (pk) {
   function pick(b, focus) {
     btns.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
     var co = VH_CO[b.getAttribute('data-key')];
-    if (co) cta.setAttribute('href', co[0]);
+    if (co) cta.setAttribute('href', '/checkout?p=' + b.getAttribute('data-key'));
     cta.querySelector('[data-price]').textContent = b.getAttribute('data-price');
     fine.textContent = b.getAttribute('data-renew');
     if (focus) b.focus();
@@ -492,7 +492,7 @@ document.querySelectorAll('.single-one').forEach(function (host) {
       });
       pk.querySelectorAll('.t-pack img').forEach(function (im) { im.setAttribute('src', im.getAttribute('src').replace(/[a-z]+\.webp$/, p + '.webp')); });
       var on = pk.querySelector('.tier.on') || pk.querySelector('.tier');
-      var co = VH_CO[on.getAttribute('data-key')]; if (co) cta.setAttribute('href', co[0]);
+      if (VH_CO[on.getAttribute('data-key')]) cta.setAttribute('href', '/checkout?p=' + on.getAttribute('data-key'));
       cta.querySelector('[data-price]').textContent = on.getAttribute('data-price');
       host.querySelectorAll('[data-pname]').forEach(function (e) { e.textContent = nm; });
       host.querySelectorAll('.sc-link[data-for]').forEach(function (a) { a.hidden = a.getAttribute('data-for') !== p; });
@@ -500,4 +500,63 @@ document.querySelectorAll('.single-one').forEach(function (host) {
   });
 });
 
+/* ===== checkout step before MundPay: optional phone + SMS consent ===== */
+/* Address that stores the SMS consent. While empty nothing is stored, so no SMS can be sent. Set it before the first send. */
+var VH_SMS_ENDPOINT = '';
+(function () {
+  var f = document.getElementById('coPre'); if (!f) return;
+  var NAMES = { vigorx: 'VigorX', veloran: 'Veloran', testocore: 'Testocore', burnfast: 'BurnFast', ketoslim: 'KetoSlim Drops', glucocare: 'GlucoCare', magzen: 'Magzen' };
+  var sel = document.getElementById('coPick'), phone = document.getElementById('coPhone'), sms = document.getElementById('smsOptin');
+  var smsText = document.getElementById('smsText'), sum = document.getElementById('coSum'), btn = document.getElementById('coGo'), err = document.getElementById('coErr');
+  var qs = new URLSearchParams(location.search);
 
+  Object.keys(NAMES).forEach(function (p) {
+    var g = document.createElement('optgroup'); g.label = NAMES[p];
+    ['2', '3', '6'].forEach(function (n) {
+      var k = p + '-' + n; if (!VH_CO[k]) return;
+      var o = document.createElement('option'); o.value = k; o.textContent = NAMES[p] + ' \u00b7 ' + n + ' bottles \u00b7 ' + vhMoney(VH_CO[k][1]);
+      g.appendChild(o);
+    });
+    sel.appendChild(g);
+  });
+  if (VH_CO[qs.get('p')]) sel.value = qs.get('p');
+
+  function render() {
+    var k = sel.value;
+    if (!VH_CO[k]) { sum.innerHTML = '<span class="mono muted">Order summary</span><p class="fine">Choose a product to see your total.</p>'; return; }
+    var p = k.split('-')[0], n = k.split('-')[1], price = vhMoney(VH_CO[k][1]);
+    sum.innerHTML = '<span class="mono muted">Order summary</span>' +
+      '<div class="sum-item"><img src="/img/' + p + '.webp" alt="' + NAMES[p] + ' bottle" width="300" height="540"><div><b>' + NAMES[p] + '</b><br><span class="fine">' + n + ' bottles</span></div></div>' +
+      '<div class="sum-line" style="font-weight:700;font-size:20px;border-bottom:0"><span>Total</span><span>' + price + '</span></div>' +
+      '<p class="fine">One-time purchase. No subscription.</p>';
+  }
+  sel.addEventListener('change', function () { fail(''); render(); }); render();
+
+  function fail(msg, el) { err.textContent = msg; err.hidden = !msg; if (el) el.focus(); }
+  function usPhone(v) {
+    var d = v.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1);
+    return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? '+1' + d : '';
+  }
+  function payUrl(k) {
+    var u = new URL(VH_CO[k][0]); qs.forEach(function (v, n) { if (n !== 'p') u.searchParams.set(n, v); });
+    return u.toString();
+  }
+  /* The number leaves this page only when the box is checked. */
+  function saveConsent(num, k) {
+    if (!VH_SMS_ENDPOINT) return Promise.resolve();
+    var send = fetch(VH_SMS_ENDPOINT, {
+      method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: num, consent: true, consent_text: smsText.textContent.replace(/\s+/g, ' ').trim(), page_url: location.origin + location.pathname, product: k })
+    }).catch(function () {});
+    return Promise.race([send, new Promise(function (r) { setTimeout(r, 3000); })]);
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); fail('');
+    var k = sel.value, num = usPhone(phone.value);
+    if (!VH_CO[k]) return fail('Choose a product and pack size to continue.', sel);
+    if (sms.checked && !num) return fail('Enter a valid US mobile number to get texts, or uncheck the box to continue without them.', phone);
+    btn.disabled = true;
+    (sms.checked ? saveConsent(num, k) : Promise.resolve()).then(function () { location.href = payUrl(k); });
+  });
+  window.addEventListener('pageshow', function () { btn.disabled = false; });
+})();

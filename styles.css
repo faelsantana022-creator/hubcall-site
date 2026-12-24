@@ -1060,3 +1060,8 @@ body:not(.show-notes) .note{display:none!important}
  .sb-sizes{grid-column:1/-1}
  .sb-size{flex:1;min-width:0}
 }
+
+/* checkout step before MundPay */
+.co-pre{margin-top:0}
+.co-pre .co-step:first-child{border-top:0;padding-top:0}
+.co-pre [hidden]{display:none}

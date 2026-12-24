@@ -10,13 +10,13 @@
 <meta content="website" property="og:type"/>
 <meta content="VitaHub" property="og:site_name"/>
 <meta content="Checkout — VitaHub" property="og:title"/>
-<meta content="Start your VitaHub plan." property="og:description"/>
+<meta content="Choose your VitaHub product and continue to secure payment." property="og:description"/>
 <meta content="https://hubcallsolutions.com/og.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="#0A0C2E" name="theme-color"/>
-<meta content="Start your VitaHub plan." name="description"/>
+<meta content="Choose your VitaHub product and continue to secure payment." name="description"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -29,9 +29,24 @@
 <nav aria-label="Main" class="nav" id="nav"><a class="nav-niche" href="/weight-loss">Weight loss</a><a class="nav-niche" href="/mens-health">Men's health</a><a class="nav-niche" href="/sleep">Sleep support</a><span aria-hidden="true" class="nav-sep"></span><a href="/about">About</a><a href="/contact">Contact</a><a href="/#faq">FAQ</a><a class="btn small" href="/#shop"><span>Shop</span><span>→</span></a></nav>
 <button aria-controls="nav" aria-expanded="false" class="menu-btn" id="menuBtn" type="button">MENU</button>
 </div></header>
-<main><div class="wrap page-head"><p class="mono muted" style="margin-bottom:12px">Checkout</p><h1>Pick a product first.</h1>
-<p class="muted" style="max-width:640px;margin-top:20px">Every VitaHub product has its own secure checkout by MundPay. Choose a product and a pack size (2, 3 or 6 bottles) and you'll go straight to it. One-time purchase, no subscription.</p>
-<div class="hero-cta" style="margin-top:28px"><a class="btn" href="/#shop"><span>See the products</span><span>→</span></a></div></div></main>
+<main><div class="wrap page-head"><p class="mono muted" style="margin-bottom:12px">Secure checkout · VitaHub</p><h1>Checkout.</h1></div>
+<div class="wrap co">
+<div class="panel" id="coForm">
+<form autocomplete="on" class="co-form co-pre" id="coPre" novalidate="">
+<fieldset class="co-step"><legend><span class="co-n">1</span>Your order</legend>
+<label class="fld"><span>Product and pack size</span><select id="coPick" name="product"><option value="">Choose a product…</option></select></label>
+</fieldset>
+<fieldset class="co-step"><legend><span class="co-n">2</span>Text messages (optional)</legend>
+<label class="fld"><span>Mobile phone (optional)</span><input autocomplete="tel" id="coPhone" inputmode="tel" name="phone" placeholder="(555) 555-0123" type="tel"/></label>
+<label class="chk chk-sms" for="smsOptin"><input id="smsOptin" name="sms_optin" type="checkbox" value="yes"/><span id="smsText">By checking this box, I agree to receive recurring automated marketing text messages (e.g., cart reminders and offers) from VitaHub at the number provided. Consent is not a condition of purchase. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to cancel. See our <a href="/terms#sms-terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</span></label>
+</fieldset>
+<p class="co-live" hidden="" id="coErr" role="alert"></p>
+<button class="btn" id="coGo" type="submit"><span>Continue to secure payment</span><span>→</span></button>
+<p class="fine">You can continue without a phone number and without texts. Next, you'll enter your shipping and payment details on our payment processor's page (MundPay). One-time purchase, no subscription.</p>
+</form>
+</div>
+<aside aria-live="polite" class="panel" id="coSum"></aside>
+</div></main>
 <footer class="site-foot"><div class="wrap"><div class="top">
 <div><img alt="VitaHub" height="48" src="/img/logo-dark.svg" width="180"/><p>Daily supplements, every milligram on the label.</p><p class="guar-mini">60-day money-back guarantee</p></div>
 <div><h2 class="foot-h">Shop</h2><ul><li><a href="/weight-loss">Weight loss · The Weight Stack</a></li><li><a href="/mens-health">Men's health · The Men's Stack</a></li><li><a href="/sleep">Sleep support · Magzen</a></li><li><a href="/lab-reports">Lab reports</a></li></ul></div>
